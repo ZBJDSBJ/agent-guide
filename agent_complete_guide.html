@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent 系统六大支柱</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* 首页样式 */
+        .home-hero {
+            text-align: center;
+            padding: 60px 40px;
+            margin-bottom: 40px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .home-intro {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.1));
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .intro-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 16px;
+        }
+
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 40px 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.6));
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .concept-card:hover {
+            border-color: rgba(102, 126, 234, 0.5);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(15, 23, 42, 0.8));
+            transform: translateY(-4px);
+        }
+
+        .concept-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .concept-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #e2e8f0;
+        }
+
+        .concept-role {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+
+        .concept-desc {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* 流程图 */
+        .flow-diagram {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(240, 147, 251, 0.05));
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 40px 0;
+            overflow-x: auto;
+        }
+
+        .flow-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: min-content;
+        }
+
+        .flow-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .flow-arrow {
+            color: #667eea;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        /* 故事页面 */
+        .story-container {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 16px;
+            padding: 40px;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .story-header {
+            margin-bottom: 30px;
+        }
+
+        .story-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(240, 147, 251, 0.3));
+            border: 1px solid rgba(102, 126, 234, 0.4);
+            color: #a5f3fc;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .story-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .story-subtitle {
+            font-size: 15px;
+            color: #94a3b8;
+        }
+
+        .story-body {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin: 24px 0;
+        }
+
+        .story-body p {
+            margin-bottom: 14px;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(100, 200, 255, 0.05));
+            border-left: 3px solid #667eea;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.75;
+            color: #cbd5e1;
+            font-style: italic;
+        }
+
+        .insight-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(249, 115, 22, 0.05));
+            border-left: 3px solid #f59e0b;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-top: 20px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #fcd34d;
+        }
+
+        .relations {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .rel-chip {
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            color: #a5f3fc;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+        }
+
+        .progress-bar {
+            display: flex;
+            gap: 4px;
+            margin: 30px 0;
+        }
+
+        .progress-dot {
+            height: 3px;
+            flex: 1;
+            background: rgba(148, 163, 184, 0.2);
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+
+        .progress-dot.done {
+            background: rgba(148, 163, 184, 0.5);
+        }
+
+        .progress-dot.active {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .nav-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .step-counter {
+            font-size: 14px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border-radius: 8px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            background: transparent;
+            color: #e2e8f0;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: rgba(102, 126, 234, 0.1);
+            border-color: rgba(102, 126, 234, 0.6);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        .btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+        }
+
+        .btn.primary:hover:not(:disabled) {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .map-item {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(15, 23, 42, 0.6));
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .map-item:hover {
+            border-color: rgba(102, 126, 234, 0.7);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(15, 23, 42, 0.8));
+            transform: translateY(-2px);
+        }
+
+        .map-item-name {
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .map-item-role {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .concepts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .flow-item {
+                text-align: center;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+
+            .map-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <div id="home-page" class="page">
+            <div class="home-hero">
+                <div class="hero-badge">🎯 深度讲解</div>
+                <div class="hero-title">Agent 系统的六大支柱</div>
+                <div class="hero-subtitle">
+                    用一个新人入职的故事，<br>
+                    理解 Agent、Prompt、Skills、MCP、Spec、Harness 如何协作
+                </div>
+            </div>
+
+            <div class="home-intro">
+                <div class="intro-text">
+                    想象你是一家公司的负责人，刚招了一位天才实习生。他超聪明，能理解任何指令，但有个问题：
+                </div>
+                <div class="intro-text" style="font-weight: 600; color: #e2e8f0;">
+                    他不知道你家的规矩。没有任务书。没有操作手册。没有系统权限。没有考核标准。
+                </div>
+                <div class="intro-text">
+                    所以你需要给他六样东西，这就是今天的核心：一个任务书、一份口头指令、一本手册、一张门禁卡、一套考核体系，再加上他本人的能力。
+                </div>
+            </div>
+
+            <h3 style="font-size: 18px; margin-bottom: 20px; color: #e2e8f0; font-weight: 700;">六个概念一览</h3>
+            <div class="concepts-grid">
+                <div class="concept-card" onclick="startStory(1)">
+                    <div class="concept-icon">🧑‍💼</div>
+                    <div class="concept-name">Agent</div>
+                    <div class="concept-role">是谁</div>
+                    <div class="concept-desc">聪明的实习生本人。能力强，但缺规矩。</div>
+                </div>
+
+                <div class="concept-card" onclick="startStory(2)">
+                    <div class="concept-icon">🗣️</div>
+                    <div class="concept-name">Prompt</div>
+                    <div class="concept-role">说什么</div>
+                    <div class="concept-desc">你站旁边口头交代。临时，只在这轮对话生效。</div>
+                </div>
+
+                <div class="concept-card" onclick="startStory(3)">
+                    <div class="concept-icon">📖</div>
+                    <div class="concept-name">Skills</div>
+                    <div class="concept-role">怎么干</div>
+                    <div class="concept-desc">SOP 手册文件夹。持久存在，可以复用。</div>
+                </div>
+
+                <div class="concept-card" onclick="startStory(4)">
+                    <div class="concept-icon">🔑</div>
+                    <div class="concept-name">MCP</div>
+                    <div class="concept-role">开门禁</div>
+                    <div class="concept-desc">门禁卡。控制权限，连接外部系统。</div>
+                </div>
+
+                <div class="concept-card" onclick="startStory(5)">
+                    <div class="concept-icon">📋</div>
+                    <div class="concept-name">Spec</div>
+                    <div class="concept-role">干什么</div>
+                    <div class="concept-desc">项目需求文档。结构化定义目标和边界。</div>
+                </div>
+
+                <div class="concept-card" onclick="startStory(6)">
+                    <div class="concept-icon">🧪</div>
+                    <div class="concept-name">Harness</div>
+                    <div class="concept-role">考核机制</div>
+                    <div class="concept-desc">试用期考核体系。系统化验收结果。</div>
+                </div>
+            </div>
+
+            <h3 style="font-size: 18px; margin: 40px 0 20px; color: #e2e8f0; font-weight: 700;">它们如何协作</h3>
+            <div class="flow-diagram">
+                <div class="flow-container">
+                    <div class="flow-item">📋 Spec 定目标</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-item">🗣️ Prompt 下指令</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-item">🧑‍💼 Agent 接单</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-item">📖 Skills 查规范</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-item">🔑 MCP 开权限</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-item">🧪 Harness 验收</div>
+                </div>
+            </div>
+
+            <button class="btn primary" onclick="startStory(0)" style="width: 100%; padding: 14px; font-size: 15px; margin-top: 20px;">
+                📚 开始听故事 →
+            </button>
+        </div>
+
+        <!-- 故事页面 -->
+        <div id="story-page" class="page hidden">
+            <div class="progress-bar" id="progress"></div>
+            <div class="story-container" id="story-content"></div>
+            <div class="nav-section">
+                <span class="step-counter" id="counter"></span>
+                <div class="nav-buttons">
+                    <button class="btn" id="btn-home" onclick="goHome()">← 回首页</button>
+                    <button class="btn" id="btn-prev" onclick="navigate(-1)">← 上一步</button>
+                    <button class="btn primary" id="btn-next" onclick="navigate(1)">下一步 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const storySteps = [
+            {
+                tag: "第 0 步 · 背景",
+                title: "一家公司要招新人了",
+                subtitle: "先搞清楚整个舞台",
+                body: `公司有一个项目要推进。老板需要有人来干活。于是决定招一个实习生。
+
+但光有人还不够——得有任务书告诉他做什么，得有操作手册告诉他怎么做，得有门禁卡让他能进各种系统，还得有考核机制来验收结果。
+
+这六个概念，就是这整套体系里的六个角色。`,
+                insight: "Agent = 实习生本人 / Spec = 任务书 / Prompt = 口头指令 / Skills = SOP 手册 / MCP = 门禁卡 / Harness = 考核体系",
+                relations: null,
+                isMap: false
+            },
+            {
+                tag: "角色 1 · 能力本体",
+                title: "🧑‍💼 Agent",
+                subtitle: "那个聪明的实习生",
+                body: `Agent 是刚入职的实习生。
+
+他理解能力超强，嘴甜，啥都能聊，给他讲一遍他就能举一反三。但你真让他干活，他最大的问题从来不是智商——
+
+是不熟你家规矩。
+
+他不知道你们公司的文档格式，不知道邮件要抄送谁，不知道哪些系统有权限进。这不是他笨，是他刚来，什么上下文都没有。`,
+                quote: "Agent 是核心能力，但能力本身什么都做不了。它需要 Spec 告诉它做什么，需要 Prompt 驱动它，需要 Skills 约束它，需要 MCP 给它权限，需要 Harness 验收它。",
+                insight: "能力很强 ≠ 能把事做对。缺规矩、缺权限、缺指导，活还是干不成。",
+                relations: ["与所有概念都有关", "是核心但需要指导", "无法独立工作"]
+            },
+            {
+                tag: "角色 2 · 当场指挥",
+                title: "🗣️ Prompt",
+                subtitle: "你站在旁边口头交代",
+                body: `Prompt 是你站在实习生旁边，当场说的那句话。
+
+"今天帮我写段公众号开头。"
+"语气再克制一点。"
+"按这个结构给我出一页 PPT。"
+
+它天然适合一次性的、临场的、随时变的指令。但它也有个致命缺点——`,
+                quote: "你一关对话，刚才说过的话就消失了。下次开一个新对话，他不记得你上次交代过什么。Prompt 只在这一轮对话里生效。",
+                insight: "Prompt 是临时的、反应式的。它驱动 Agent 完成当下这一个任务，但不能沉淀为长期规则。",
+                relations: ["由人实时输入", "配合 Spec 使用", "每轮对话独立"]
+            },
+            {
+                tag: "角色 3 · 持久规范",
+                title: "📖 Skills",
+                subtitle: "那本公司内部 SOP 手册",
+                body: `Skills 是你给实习生准备的那本操作手册。
+
+不是那种一张长到让人窒息的 Word——更像一个知识库文件夹。里面可以放：规范、脚本、模板、参考资料、踩过的坑。
+
+Agent 在接到任务之前，会先去翻这个文件夹，找到相关的规范，再开始干。`,
+                quote: "Prompt 是口头说的，Skills 是写下来的。口头指令说完就消失，手册永远在那里。下一个实习生来了，还能继续用。",
+                insight: "Skills 解决的是「怎么干」的问题，是持久沉淀的操作智慧。它比 Prompt 更稳定，比 Spec 更具体。",
+                relations: ["持久存在", "可以复用", "Agent 执行前查阅"]
+            },
+            {
+                tag: "角色 4 · 权限通道",
+                title: "🔑 MCP",
+                subtitle: "那张门禁卡",
+                body: `MCP 跟前面那几个完全不一样。
+
+它不负责教实习生怎么干活，它只负责一件事：
+
+给他开门禁。
+
+实习生再厉害，没有门禁卡，进不了仓库。进不了仓库，就拿不到货。拿不到货，活就干不成。`,
+                quote: "你们公司很多痛点，本质上就是：这个实习生牛到爆，但他进不去你们的系统——因为他没有权限。\n\nMCP 就是那张卡，让 AI 应用能安全地连接外部工具、数据库、服务。",
+                insight: "MCP 解决的是「能不能调用」的问题，而不是「会不会干」的问题。它是基础设施层，不是行为层。",
+                relations: ["基础设施", "控制权限", "连接外部系统"]
+            },
+            {
+                tag: "角色 5 · 需求定义",
+                title: "📋 Spec",
+                subtitle: "那份项目需求文档",
+                body: `Spec 是项目启动前写好的需求文档。
+
+它比 Prompt 更正式、更结构化。它告诉实习生：这个项目要做成什么样，边界在哪，什么叫完成，什么是不能碰的。
+
+Prompt 是你站在他旁边临时说的话，Spec 是白纸黑字写清楚的项目章程。`,
+                quote: "Prompt 说：「今天帮我整理一下这份客户反馈。」\n\nSpec 说：「所有客户反馈需按 bug / 功能请求 / 投诉三类归档，输出格式为 JSON，每条附上优先级评分 1-5 分。」",
+                insight: "Spec 是 Harness 的输入——有了明确的任务定义，才能写出测试用例来验收结果。",
+                relations: ["定义目标", "约束范围", "驱动整个流程"]
+            },
+            {
+                tag: "角色 6 · 验收机制",
+                title: "🧪 Harness",
+                subtitle: "那套试用期考核体系",
+                body: `Harness 是考核框架。
+
+你不能全靠感觉判断实习生干得好不好——你得有一套系统化的标准题库，布置给他，对照答案打分，看他到底有没有真正学会规矩、执行到位。
+
+这就是 Harness 干的事：把 Spec 里的目标转化成可执行的测试用例，批量跑，自动打分。`,
+                quote: "改了一版 Prompt，更好了还是更差了？凭感觉说不清楚。\n\nHarness 跑一遍，立刻有数据。这是 AI 系统从「感觉能用」走向「可信可交付」的关键一步。",
+                insight: "Harness 验证的是整个系统：Agent 的能力 + Prompt 的指令 + Skills 的规范 + MCP 的权限，最终有没有按 Spec 的要求产出正确结果。",
+                relations: ["依赖 Spec 定义", "测试全链路", "给出量化反馈"]
+            },
+            {
+                tag: "总结 · 全局视角",
+                title: "✨ 把六个角色放在一起",
+                subtitle: "点击任意概念深入了解",
+                body: `一个任务从头到尾是这样流转的：`,
+                quote: "Spec 定义任务  →  Prompt 发出指令  →  Agent 接单\nAgent 翻 Skills 查规范  →  用 MCP 开门进系统  →  执行完成\nHarness 拿 Spec 标准来验收  →  有没有真正做对",
+                insight: "三层分工：【驱动层】Spec + Prompt / 【执行层】Agent + Skills + MCP / 【验收层】Harness",
+                isMap: true,
+                mapItems: [
+                    { name: "Agent", role: "🧑‍💼 实习生本人", step: 1 },
+                    { name: "Prompt", role: "🗣️ 口头临时指令", step: 2 },
+                    { name: "Skills", role: "📖 SOP 操作手册", step: 3 },
+                    { name: "MCP", role: "🔑 系统门禁卡", step: 4 },
+                    { name: "Spec", role: "📋 项目需求文档", step: 5 },
+                    { name: "Harness", role: "🧪 考核验收体系", step: 6 }
+                ]
+            }
+        ];
+
+        let currentStep = 0;
+
+        function startStory(step) {
+            currentStep = step;
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('story-page').classList.remove('hidden');
+            render();
+        }
+
+        function goHome() {
+            document.getElementById('home-page').classList.remove('hidden');
+            document.getElementById('story-page').classList.add('hidden');
+        }
+
+        function render() {
+            const step = storySteps[currentStep];
+            const total = storySteps.length;
+
+            // Update progress
+            const progress = document.getElementById('progress');
+            progress.innerHTML = '';
+            for (let i = 0; i < total; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                if (i < currentStep) dot.classList.add('done');
+                if (i === currentStep) dot.classList.add('active');
+                progress.appendChild(dot);
+            }
+
+            // Update counter
+            document.getElementById('counter').textContent = `${currentStep + 1} / ${total}`;
+
+            // Update buttons
+            document.getElementById('btn-prev').disabled = currentStep === 0;
+            document.getElementById('btn-next').textContent = currentStep === total - 1 ? '完成 ✓' : '下一步 →';
+
+            // Update content
+            let html = `<div class="story-header">`;
+            html += `<div class="story-tag">${step.tag}</div>`;
+            html += `<div class="story-title">${step.title}</div>`;
+            html += `<div class="story-subtitle">${step.subtitle}</div>`;
+            html += `</div>`;
+            html += `<div class="story-body">${step.body.split('\n\n').map(p => `<p>${p}</p>`).join('')}</div>`;
+
+            if (step.quote) {
+                html += `<div class="quote-box">${step.quote.split('\n').join('<br>')}</div>`;
+            }
+
+            if (step.isMap && step.mapItems) {
+                html += '<div class="map-grid">';
+                step.mapItems.forEach(item => {
+                    html += `<div class="map-item" onclick="jumpTo(${item.step})">
+                        <div class="map-item-name">${item.name}</div>
+                        <div class="map-item-role">${item.role}</div>
+                    </div>`;
+                });
+                html += '</div>';
+            }
+
+            html += `<div class="insight-box">💡 <strong>核心启示：</strong> ${step.insight}</div>`;
+
+            if (step.relations) {
+                html += '<div class="relations">';
+                step.relations.forEach(rel => {
+                    html += `<span class="rel-chip">• ${rel}</span>`;
+                });
+                html += '</div>';
+            }
+
+            document.getElementById('story-content').innerHTML = html;
+        }
+
+        function navigate(direction) {
+            const total = storySteps.length;
+            if (direction === 1 && currentStep === total - 1) {
+                goHome();
+                return;
+            }
+            currentStep = Math.max(0, Math.min(total - 1, currentStep + direction));
+            render();
+        }
+
+        function jumpTo(index) {
+            currentStep = index;
+            render();
+        }
+    </script>
+</body>
+</html>
